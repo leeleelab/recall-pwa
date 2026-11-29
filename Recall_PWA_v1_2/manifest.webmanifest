@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Recall — карточки Linux и DevOps",
+  "short_name": "Recall",
+  "description": "Офлайн-карточки для запоминания Linux и DevOps с обратным режимом и импортом JSON",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fafbfe",
+  "theme_color": "#101a2d",
+  "orientation": "portrait-primary",
+  "icons": [
+    {"src":"./icons/icon-192.png", "sizes":"192x192", "type":"image/png", "purpose":"any maskable"},
+    {"src":"./icons/icon-512.png", "sizes":"512x512", "type":"image/png", "purpose":"any maskable"}
+  ]
+}

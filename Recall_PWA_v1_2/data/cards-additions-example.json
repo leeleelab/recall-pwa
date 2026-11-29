@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "cards": [
+    {
+      "id": "net-dns",
+      "category": "Сети",
+      "front": "DNS",
+      "back": "Преобразует доменные имена в DNS-записи, например IP-адреса.",
+      "details": "Domain Name System — распределённая система доменных имён.",
+      "example": "dig example.com"
+    },
+    {
+      "id": "net-dhcp",
+      "category": "Сети",
+      "front": "DHCP",
+      "back": "Автоматически выдаёт устройствам сетевые параметры.",
+      "details": "Dynamic Host Configuration Protocol: IP-адрес, маска, шлюз, DNS и другое.",
+      "example": "ip address"
+    },
+    {
+      "id": "net-tcp",
+      "category": "Сети",
+      "front": "TCP",
+      "back": "Транспортный протокол с установлением соединения и гарантией упорядоченной доставки байтов.",
+      "details": "Transmission Control Protocol. Использует подтверждения и повторную передачу потерянных сегментов.",
+      "example": "ss -tn"
+    }
+  ]
+}
