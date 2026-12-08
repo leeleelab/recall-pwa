@@ -1,0 +1,680 @@
+{
+  "version": 1,
+  "cards": [
+    {
+      "id": "linux2-add-001",
+      "category": "Права доступа",
+      "front": "chown",
+      "back": "Изменить владельца файла или директории.",
+      "details": "Change Owner. Часто требует sudo. Опция -R — рекурсивно.",
+      "example": "sudo chown devops notes.txt",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-002",
+      "category": "Права доступа",
+      "front": "chgrp",
+      "back": "Изменить группу-владельца файла или директории.",
+      "details": "Change Group. Опция -R — рекурсивно.",
+      "example": "sudo chgrp developers notes.txt",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-003",
+      "category": "Права доступа",
+      "front": "chmod",
+      "back": "Изменить права доступа файла или директории.",
+      "details": "Change Mode. Права: r=4 (читать), w=2 (писать), x=1 (выполнять/проходить каталог).",
+      "example": "chmod 644 notes.txt",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-004",
+      "category": "Права доступа",
+      "front": "chmod ugo+x file.sh",
+      "back": "Добавить права исполнения владельцу, группе и остальным.",
+      "details": "u = user, g = group, o = others. Аналог a+x — всем классам пользователей.",
+      "example": "chmod ugo+x script.sh",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-005",
+      "category": "Права доступа",
+      "front": "chmod g-rw notes.txt",
+      "back": "Убрать у группы права чтения и записи.",
+      "details": "g — группа, знак «-» убирает указанные права.",
+      "example": "chmod g-rw notes.txt",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-006",
+      "category": "Права доступа",
+      "front": "chmod o=rw notes.txt",
+      "back": "Установить для остальных права чтения и записи и убрать право выполнения.",
+      "details": "«=» задаёт точно эти права для указанной категории. Это необычные права для конфиденциального файла.",
+      "example": "chmod o=rw notes.txt",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-007",
+      "category": "Права доступа",
+      "front": "u / g / o / a в chmod",
+      "back": "Кому назначаются права: владелец, группа, остальные и все.",
+      "details": "u=user, g=group, o=others, a=all (ugo).",
+      "example": "chmod a+r notes.txt",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-008",
+      "category": "Права доступа",
+      "front": "r=4, w=2, x=1",
+      "back": "Числовые значения прав: чтение 4, запись 2, выполнение 1.",
+      "details": "Сумма задаёт разрешения: 7=rwx, 6=rw-, 5=r-x, 4=r--, 0=---.",
+      "example": "chmod 754 script.sh",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-009",
+      "category": "Права доступа",
+      "front": "chmod 777 file.txt",
+      "back": "Дать всем пользователям права чтения, записи и выполнения.",
+      "details": "777 = rwx/rwx/rwx. Небезопасно для большинства файлов, не используйте без необходимости.",
+      "example": "chmod 777 file.txt",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-010",
+      "category": "Права доступа",
+      "front": "chmod 741 script.sh",
+      "back": "Установить владельцу rwx, группе r--, остальным --x.",
+      "details": "7=4+2+1, 4=4, 1=1. Числа задают права владельца, группы и остальных в этом порядке.",
+      "example": "chmod 741 script.sh",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-011",
+      "category": "Права доступа",
+      "front": "chmod 1777 myDir",
+      "back": "Дать всем rwx на директорию и включить sticky bit.",
+      "details": "Sticky bit ограничивает удаление/переименование чужих файлов внутри каталога (обычно владелец файла/каталога или root). Пример: /tmp.",
+      "example": "chmod 1777 myDir",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-012",
+      "category": "Права доступа",
+      "front": "chmod 0777 myDir",
+      "back": "Дать всем rwx на директорию и сбросить специальные биты, включая sticky bit.",
+      "details": "В числовой форме ведущая цифра 0 означает нулевые setuid/setgid/sticky биты; опасно для общего каталога.",
+      "example": "chmod 0777 myDir",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-013",
+      "category": "Пользователи и группы",
+      "front": "useradd -m vasya",
+      "back": "Создать пользователя vasya с домашней директорией.",
+      "details": "-m создаёт домашнюю директорию, используя шаблон из /etc/skel. Обычно требуется sudo.",
+      "example": "sudo useradd -m vasya",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-014",
+      "category": "Пользователи и группы",
+      "front": "userdel -r vasya",
+      "back": "Удалить пользователя vasya и его домашний каталог с почтой (если есть).",
+      "details": "Осторожно: удаление домашних данных. Для активного пользователя может потребоваться завершить процессы.",
+      "example": "sudo userdel -r vasya",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-015",
+      "category": "Пользователи и группы",
+      "front": "/etc/skel",
+      "back": "Шаблон файлов и директорий нового домашнего каталога пользователя.",
+      "details": "При создании пользователя с домашним каталогом туда копируются шаблонные файлы (например .profile).",
+      "example": "ls -la /etc/skel",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-016",
+      "category": "Пользователи и группы",
+      "front": "passwd vasya",
+      "back": "Изменить пароль пользователя vasya.",
+      "details": "Администратор может изменить пароль другого пользователя; passwd без имени меняет собственный пароль.",
+      "example": "sudo passwd vasya",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-017",
+      "category": "Пользователи и группы",
+      "front": "groupadd developers",
+      "back": "Создать группу developers.",
+      "details": "Информация о группах доступна в /etc/group. Обычно нужны привилегии.",
+      "example": "sudo groupadd developers",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-018",
+      "category": "Пользователи и группы",
+      "front": "groupdel developers",
+      "back": "Удалить группу developers.",
+      "details": "Нельзя удалять группу, если она является первичной группой существующего пользователя.",
+      "example": "sudo groupdel developers",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-019",
+      "category": "Пользователи и группы",
+      "front": "usermod -aG developers vasya",
+      "back": "Добавить пользователя vasya в дополнительную группу developers без удаления остальных групп.",
+      "details": "-a (append) обязательно сочетать с -G, иначе можно заменить список дополнительных групп.",
+      "example": "sudo usermod -aG developers vasya",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-020",
+      "category": "Пользователи и группы",
+      "front": "deluser vasya developers",
+      "back": "Убрать пользователя vasya из дополнительной группы developers (Debian/Ubuntu).",
+      "details": "Команда deluser — инструмент Debian. Альтернатива: gpasswd -d vasya developers.",
+      "example": "sudo deluser vasya developers",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-021",
+      "category": "Пользователи и группы",
+      "front": "sudo",
+      "back": "Запустить команду с полномочиями другого пользователя (по умолчанию root).",
+      "details": "Substitute User Do. Разрешение задаёт sudoers; не каждая команда требует sudo.",
+      "example": "sudo systemctl status nginx",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-022",
+      "category": "Пользователи и группы",
+      "front": "su",
+      "back": "Сменить пользователя, запустив оболочку под другой учётной записью.",
+      "details": "su - username запускает login shell. Без имени используется root.",
+      "example": "su - devops",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-023",
+      "category": "Пользователи и группы",
+      "front": "/etc/passwd",
+      "back": "База учётных записей пользователей: логин, UID, GID, home, shell и др.",
+      "details": "Здесь обычно нет самих паролей; во втором поле часто x (ссылка на /etc/shadow).",
+      "example": "getent passwd devops",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-024",
+      "category": "Пользователи и группы",
+      "front": "/etc/shadow",
+      "back": "Защищённый файл с хешами паролей и параметрами их срока действия.",
+      "details": "Это не открытый текст паролей; файл доступен ограниченному кругу пользователей.",
+      "example": "sudo ls -l /etc/shadow",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-025",
+      "category": "Пользователи и группы",
+      "front": "/etc/group",
+      "back": "Список локальных групп и их участников.",
+      "details": "Хранит название группы, GID и список дополнительных участников.",
+      "example": "getent group sudo",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-026",
+      "category": "Пользователи и группы",
+      "front": "whoami",
+      "back": "Показать эффективное имя текущего пользователя.",
+      "details": "Полезно при sudo/su.",
+      "example": "whoami",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-027",
+      "category": "Пользователи и группы",
+      "front": "id",
+      "back": "Показать UID, GID и членство пользователя в группах.",
+      "details": "id без аргументов показывает текущего пользователя.",
+      "example": "id devops",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-028",
+      "category": "Пользователи и группы",
+      "front": "who",
+      "back": "Показать пользователей, вошедших в систему через учётные сессии.",
+      "details": "Команда выводит сведения из записей о входах; не показывает все существующие учётные записи.",
+      "example": "who",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-029",
+      "category": "Пользователи и группы",
+      "front": "w",
+      "back": "Показать вошедших пользователей и сведения об их активности.",
+      "details": "В отличие от who, обычно дополнительно показывает процессы/активность.",
+      "example": "w",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-030",
+      "category": "Пользователи и группы",
+      "front": "last",
+      "back": "Показать историю входов и выходов пользователей.",
+      "details": "Читает данные журналов wtmp, если они доступны.",
+      "example": "last -n 10",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-031",
+      "category": "Текстовые редакторы",
+      "front": "vi / vim",
+      "back": "Терминальные модальные текстовые редакторы.",
+      "details": "Vim = Vi IMproved. i — вставка, Esc — нормальный режим, :wq — сохранить и выйти.",
+      "example": "vim notes.txt",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-032",
+      "category": "Текстовые редакторы",
+      "front": "pico",
+      "back": "Простой консольный текстовый редактор семейства Pine.",
+      "details": "Исторический редактор; может отсутствовать. На практике чаще используют nano.",
+      "example": "pico notes.txt",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-033",
+      "category": "Текстовые редакторы",
+      "front": "nano",
+      "back": "Простой терминальный текстовый редактор.",
+      "details": "Подсказки сочетаний клавиш видны внизу; Ctrl+O сохранить, Ctrl+X выход.",
+      "example": "nano notes.txt",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-034",
+      "category": "Текстовые редакторы",
+      "front": "gedit",
+      "back": "Графический текстовый редактор GNOME.",
+      "details": "Нужен GUI. В современных версиях Ubuntu по умолчанию может быть другой редактор (GNOME Text Editor).",
+      "example": "gedit notes.txt",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-035",
+      "category": "Процессы и мониторинг",
+      "front": "free",
+      "back": "Показать статистику физической памяти и swap.",
+      "details": "Без -h обычно значения в KiB (не в байтах). С -h — удобочитаемые единицы.",
+      "example": "free",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-036",
+      "category": "Процессы и мониторинг",
+      "front": "ps",
+      "back": "Показать процессы текущего терминального сеанса по умолчанию.",
+      "details": "Для всех процессов разных пользователей часто применяют ps aux.",
+      "example": "ps",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-037",
+      "category": "Процессы и мониторинг",
+      "front": "ps aux | grep bash",
+      "back": "Отфильтровать вывод ps по строкам, содержащим bash.",
+      "details": "В результат может попасть сам grep. Для поиска процессов можно использовать pgrep -a bash.",
+      "example": "ps aux | grep \"[b]ash\"",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-038",
+      "category": "Архивы и сжатие",
+      "front": "tar -cf mytar.tar Folder1",
+      "back": "Создать TAR-архив каталога без сжатия.",
+      "details": "-c create, -f file. TAR сам по себе не сжимает данные.",
+      "example": "tar -cf mytar.tar Folder1",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-039",
+      "category": "Архивы и сжатие",
+      "front": "tar -xf mytar.tar",
+      "back": "Распаковать TAR-архив.",
+      "details": "-x extract, -f file. Проверяй содержимое сторонних архивов перед извлечением.",
+      "example": "tar -xf mytar.tar",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-040",
+      "category": "Архивы и сжатие",
+      "front": "gzip",
+      "back": "Сжать файл алгоритмом gzip, обычно в .gz.",
+      "details": "Обычно заменяет исходный файл сжатым. Сам по себе не архивирует директории.",
+      "example": "gzip report.log",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-041",
+      "category": "Архивы и сжатие",
+      "front": "bzip2",
+      "back": "Сжать файл алгоритмом bzip2, обычно в .bz2.",
+      "details": "Обычно заменяет исходный файл сжатым; не объединяет файлы в архив.",
+      "example": "bzip2 report.log",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-042",
+      "category": "Архивы и сжатие",
+      "front": "xz",
+      "back": "Сжать файл алгоритмом xz, обычно в .xz.",
+      "details": "Утилита сжатия, не упаковщик директорий.",
+      "example": "xz report.log",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-043",
+      "category": "Архивы и сжатие",
+      "front": "gunzip / bunzip2 / unxz",
+      "back": "Распаковать .gz / .bz2 / .xz соответственно.",
+      "details": "Используются в паре с gzip, bzip2 и xz.",
+      "example": "gunzip report.log.gz",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-044",
+      "category": "Архивы и сжатие",
+      "front": "tar -cjf archive.tar.bz2 Folder1",
+      "back": "Создать сжатый bzip2 TAR-архив каталога.",
+      "details": "-c create, -j bzip2, -f имя файла. В исходном слайде «tar cvzf ...bz2» ошибочно использован флаг -z (gzip).",
+      "example": "tar -cjf archive.tar.bz2 Folder1",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-045",
+      "category": "Архивы и сжатие",
+      "front": "tar -xjf archive.tar.bz2",
+      "back": "Распаковать TAR-архив с bzip2-сжатием.",
+      "details": "-x extract, -j bzip2, -f file.",
+      "example": "tar -xjf archive.tar.bz2",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-046",
+      "category": "Архивы и сжатие",
+      "front": "tar -tjf archive.tar.bz2",
+      "back": "Посмотреть содержимое TAR-архива с bzip2 без извлечения.",
+      "details": "-t list, -j bzip2, -f file.",
+      "example": "tar -tjf archive.tar.bz2",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-047",
+      "category": "Архивы и сжатие",
+      "front": "zip -r myZIP.zip Folder1",
+      "back": "Создать ZIP-архив директории с содержимым.",
+      "details": "-r рекурсивно добавляет вложенные каталоги и файлы.",
+      "example": "zip -r myZIP.zip Folder1",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-048",
+      "category": "Архивы и сжатие",
+      "front": "unzip myZIP.zip",
+      "back": "Распаковать ZIP-архив.",
+      "details": "Опция -l выводит список файлов в архиве без распаковки.",
+      "example": "unzip myZIP.zip",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-049",
+      "category": "Сеть — команды",
+      "front": "ifconfig",
+      "back": "Показать или настроить параметры сетевых интерфейсов (устаревшая утилита).",
+      "details": "В современных Linux предпочтительнее ip addr; ifconfig может отсутствовать, нужен net-tools.",
+      "example": "ifconfig -a",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-050",
+      "category": "Сеть — команды",
+      "front": "ip addr show",
+      "back": "Показать IP-адреса и настройки сетевых интерфейсов.",
+      "details": "Современная замена ifconfig. Сокращение ip a.",
+      "example": "ip addr show",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-051",
+      "category": "Сеть — команды",
+      "front": "route",
+      "back": "Показать или изменить таблицу маршрутизации (устаревшая утилита).",
+      "details": "Для маршрутов и default gateway удобнее ip route.",
+      "example": "route -n",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-052",
+      "category": "Сеть — команды",
+      "front": "ip route",
+      "back": "Посмотреть таблицу маршрутизации и шлюз по умолчанию.",
+      "details": "Строка default via ... указывает маршрут по умолчанию.",
+      "example": "ip route show",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-053",
+      "category": "Сеть — команды",
+      "front": "ping",
+      "back": "Проверить достижимость узла и время ответа ICMP Echo.",
+      "details": "ICMP может блокироваться, поэтому отсутствие ответов не всегда означает недоступность сервиса.",
+      "example": "ping -c 4 8.8.8.8",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-054",
+      "category": "Сеть — команды",
+      "front": "host",
+      "back": "Выполнить DNS-запрос по имени или адресу.",
+      "details": "Позволяет узнать A/AAAA/MX-записи и обратное имя.",
+      "example": "host example.com",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-055",
+      "category": "Сеть — команды",
+      "front": "dig",
+      "back": "Получить подробную информацию DNS-ответа.",
+      "details": "Domain Information Groper. Часто используется для диагностики DNS.",
+      "example": "dig example.com A",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-056",
+      "category": "Сеть — команды",
+      "front": "netstat",
+      "back": "Показать сетевые соединения и сокеты (устаревшая утилита).",
+      "details": "Современный аналог — ss. Может требоваться пакет net-tools.",
+      "example": "netstat -tulnp",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-057",
+      "category": "Пакеты и программы",
+      "front": "wget URL",
+      "back": "Скачать файл по HTTP/HTTPS (и другим поддерживаемым протоколам).",
+      "details": "-O задаёт имя файла для сохранения.",
+      "example": "wget https://example.com/file.txt",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-058",
+      "category": "Пакеты и программы",
+      "front": "apt-get install nginx",
+      "back": "Установить пакет из репозиториев Debian/Ubuntu.",
+      "details": "Обычно требуется sudo; перед установкой может понадобиться apt update.",
+      "example": "sudo apt-get install nginx",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-059",
+      "category": "Пакеты и программы",
+      "front": "apt-get remove nginx",
+      "back": "Удалить пакет Debian/Ubuntu, обычно оставив системные конфиги.",
+      "details": "Для удаления также конфигурационных файлов бывает полезен purge.",
+      "example": "sudo apt-get remove nginx",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-060",
+      "category": "Пакеты и программы",
+      "front": "dpkg -i package.deb",
+      "back": "Установить локальный пакет формата .deb.",
+      "details": "dpkg не разрешает зависимости автоматически так, как apt.",
+      "example": "sudo dpkg -i package.deb",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-061",
+      "category": "Пакеты и программы",
+      "front": "dpkg -r package",
+      "back": "Удалить установленный Debian-пакет по его имени.",
+      "details": "-r удаляет пакет, обычно оставляя конфигурационные файлы.",
+      "example": "sudo dpkg -r package",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-062",
+      "category": "Пакеты и программы",
+      "front": "yum install nginx",
+      "back": "Установить пакет в RHEL/CentOS-окружении с yum.",
+      "details": "На современных Fedora/RHEL чаще используется dnf, а yum может быть совместимой оболочкой.",
+      "example": "sudo yum install nginx",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-063",
+      "category": "Пакеты и программы",
+      "front": "yum remove nginx",
+      "back": "Удалить пакет с помощью yum.",
+      "details": "На новых системах аналогичная операция: dnf remove.",
+      "example": "sudo yum remove nginx",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-064",
+      "category": "Пакеты и программы",
+      "front": "rpm -i package.rpm",
+      "back": "Установить RPM-пакет из локального файла.",
+      "details": "rpm работает на низком уровне, разрешение зависимостей ограничено; обычно удобнее dnf/yum.",
+      "example": "sudo rpm -i package.rpm",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-065",
+      "category": "Пакеты и программы",
+      "front": "rpm -e package",
+      "back": "Удалить установленный RPM-пакет по имени.",
+      "details": "Не по имени .rpm-файла, а по имени установленного пакета.",
+      "example": "sudo rpm -e package",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-066",
+      "category": "Bash — скрипты",
+      "front": "$0",
+      "back": "Имя или путь, которым запущен Bash-скрипт.",
+      "details": "Если вызвать ./myscript.sh, $0 обычно содержит ./myscript.sh; остальные позиционные аргументы — $1, $2 и т. д.",
+      "example": "echo \"$0\"",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-067",
+      "category": "Bash — скрипты",
+      "front": "$3",
+      "back": "Третий позиционный аргумент Bash-скрипта.",
+      "details": "При вызове ./myscript.sh Vasya Petya Kolya значением $3 будет Kolya.",
+      "example": "echo \"$3\"",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-068",
+      "category": "Bash — скрипты",
+      "front": "read -p",
+      "back": "Запросить у пользователя ввод и сохранить его в переменную.",
+      "details": "read -p выводит приглашение; для чтения без обработки обратного слеша часто используют read -r.",
+      "example": "read -r -p \"Введите имя: \" name",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-069",
+      "category": "Bash — скрипты",
+      "front": "myOS=$(uname -s)",
+      "back": "Выполнить команду и сохранить её stdout в переменную Bash.",
+      "details": "$(...) — подстановка команды. uname -s возвращает имя ядра (например Linux).",
+      "example": "myOS=$(uname -s); echo \"$myOS\"",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-070",
+      "category": "Bash — скрипты",
+      "front": "if / elif / else / fi",
+      "back": "Условное ветвление Bash: если / иначе если / иначе / конец условия.",
+      "details": "В тесте [ ] обязательны пробелы, строковые переменные обычно заключают в кавычки.",
+      "example": "if [ \"$name\" = \"Vasya\" ]; then\n  echo \"Привет\"\nelif [ \"$name\" = \"Petya\" ]; then\n  echo \"Здравствуй\"\nelse\n  echo \"Добрый день\"\nfi",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-071",
+      "category": "Bash — скрипты",
+      "front": "case / in / esac",
+      "back": "Выбор действия в Bash по шаблону значения.",
+      "details": "Шаблоны case — glob, НЕ регулярные выражения. Каждая ветка обычно завершается ;;.",
+      "example": "case \"$x\" in\n  0|1|2) echo \"Мало\" ;;\n  *) echo \"Другое\" ;;\nesac",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-072",
+      "category": "Bash — скрипты",
+      "front": "for x in *.txt; do ...; done",
+      "back": "Цикл Bash по всем файлам с расширением .txt в текущем каталоге.",
+      "details": "*.txt — шаблон имени файла (glob). Для имён с пробелами ставь кавычки вокруг \"$x\".",
+      "example": "for x in *.txt; do\n  echo \"$x\"\ndone",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-073",
+      "category": "Bash — скрипты",
+      "front": "for x in {1..10}; do ...; done",
+      "back": "Цикл Bash по числам от 1 до 10.",
+      "details": "{1..10} — brace expansion в Bash.",
+      "example": "for x in {1..10}; do\n  echo \"$x\"\ndone",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-074",
+      "category": "Bash — скрипты",
+      "front": "for ((i=1; i<=10; i++)); do ...; done",
+      "back": "Арифметический цикл Bash, похожий на C/Java.",
+      "details": "Инициализация i=1, условие i<=10, увеличение i++.",
+      "example": "for ((i=1; i<=10; i++)); do\n  echo \"$i\"\ndone",
+      "tags": []
+    },
+    {
+      "id": "linux2-add-075",
+      "category": "Навигация",
+      "front": "ls -laR /",
+      "back": "Рекурсивно показать всё дерево от корня /, включая скрытые имена и подробности.",
+      "details": "-l длинный формат, -a скрытые имена, -R рекурсивно. Может дать огромный вывод и ошибки доступа.",
+      "example": "ls -laR /",
+      "tags": []
+    }
+  ]
+}

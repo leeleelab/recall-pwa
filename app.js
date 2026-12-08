@@ -13,6 +13,8 @@
   let queue = [];
   let sessionTotal = 0;
   let known = 0;
+  let knownIds = [];
+  const SESSION_KEY = "recall-training-session-v1";
   let flipped = false;
   let deferredInstall = null;
   let toastTimer = 0;
@@ -102,6 +104,57 @@
     }
     return arr;
   }
+  // Persist the training cursor immediately: Android may discard the PWA process at any moment.
+  function saveSession() {
+    try {
+      localStorage.setItem(SESSION_KEY, JSON.stringify({
+        version: 1, mode, category, randomize, queue: [...queue],
+        knownIds: [...knownIds], flipped, savedAt: Date.now()
+      }));
+    } catch (error) {
+      console.warn('Не удалось сохранить позицию тренировки', error);
+      if (!sessionSaveWarned) { sessionSaveWarned = true; toast('Прогресс не сохраняется: проверь настройки памяти браузера'); }
+    }
+  }
+  let sessionSaveWarned = false;
+  // Reconcile saved progress with the current collection, including newly imported cards.
+  function reconcileSession() {
+    const active = getActiveCards().map(c => c.id);
+    const allow = new Set(active);
+    knownIds = [...new Set(knownIds)].filter(id => allow.has(id));
+    const done = new Set(knownIds);
+    queue = [...new Set(queue)].filter(id => allow.has(id) && !done.has(id));
+    const present = new Set([...knownIds, ...queue]);
+    const added = active.filter(id => !present.has(id));
+    if (randomize) shuffle(added);
+    queue.push(...added);
+    sessionTotal = knownIds.length + queue.length;
+    known = knownIds.length;
+    if (!queue.length) flipped = false;
+    render();
+  }
+  function restoreSession() {
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); }
+    catch (_) { return false; }
+    if (!saved || saved.version !== 1 || !Array.isArray(saved.queue) || !Array.isArray(saved.knownIds)) return false;
+    mode = ['forward','reverse'].includes(saved.mode) ? saved.mode : 'forward';
+    category = (saved.category === 'all' || cards.some(c => c.category === saved.category)) ? saved.category : 'all';
+    randomize = Boolean(saved.randomize);
+    queue = saved.queue.filter(x => typeof x === 'string');
+    knownIds = saved.knownIds.filter(x => typeof x === 'string');
+    flipped = Boolean(saved.flipped);
+    $('#category-select').value = category;
+    $$('.mode-button').forEach(button => {
+      const active = button.dataset.mode === mode;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed',String(active));
+    });
+    $('#shuffle-btn').setAttribute('aria-pressed', String(randomize));
+    $('#shuffle-btn').title = randomize ? 'Выключить случайный порядок' : 'Включить случайный порядок';
+    reconcileSession();
+    return true;
+  }
   function resetSession(focusId = null) {
     const relevant = getActiveCards();
     queue = relevant.map(c => c.id);
@@ -109,6 +162,7 @@
     if (focusId && queue.includes(focusId)) queue = [focusId, ...queue.filter(i => i !== focusId)];
     sessionTotal = queue.length;
     known = 0;
+    knownIds = [];
     flipped = false;
     $('#flashcard').classList.remove('flipped');
     render();
@@ -128,6 +182,7 @@
       $('.done-title').textContent = sessionTotal ? 'Сессия пройдена!' : 'Карточек пока нет';
       $('.done-card p').textContent = sessionTotal ? 'Все карточки этого набора отмечены как изученные. Повторение — ключ к памяти.' : 'Импортируй JSON с карточками в настройках.';
       $('#study-tip').textContent = sessionTotal ? 'Можешь пройти набор ещё раз в обратном направлении.' : 'Для начала загрузи карточки через настройки.';
+      saveSession();
       return;
     }
     const card = currentCard();
@@ -148,7 +203,7 @@
     $('#card-image').hidden = !hasImage;
     $('#card-image').src = hasImage ? card.image : '';
     $('#study-tip').textContent = mode === 'forward' ? 'Сначала вспомни назначение команды, потом открывай ответ.' : 'Прочитай описание и попробуй назвать команду.';
-    updateFlip(false, true);
+    updateFlip(flipped, true);
   }
   function updateFlip(value, immediate = false) {
     if (!queue.length) return;
@@ -160,13 +215,18 @@
     $('.card-back').setAttribute('aria-hidden', String(!flipped));
     $('#reveal-btn').hidden = flipped;
     $('#grade-actions').hidden = !flipped;
+    saveSession();
     if (immediate) requestAnimationFrame(() => { requestAnimationFrame(() => { $('#flashcard').style.transition = ''; }); });
   }
   function grade(type) {
     if (!flipped || !queue.length) return;
     const id = queue.shift();
-    if (type === 'know') known++;
-    else queue.push(id);
+    if (type === 'know') {
+      if (!knownIds.includes(id)) knownIds.push(id);
+      known = knownIds.length;
+    } else queue.push(id);
+    flipped = false;
+    saveSession();
     render();
     if (!queue.length) toast('Сессия завершена!');
   }
@@ -268,7 +328,7 @@
       const inserted = imported.filter(c => !before.has(c.id)).length;
       const updated = imported.length - inserted;
       const ok = await saveCards();
-      updateCategories();resetSession();
+      updateCategories();reconcileSession();
       $('#import-result').textContent = ok ? (importMode === 'replace' ? `Заменено: ${cards.length} карточек.` : `Готово: добавлено ${inserted}, обновлено ${updated}. Всего ${cards.length}.`) : 'Импортированное содержимое сейчас видно, но сохранить его не удалось.';
       toast(importMode === 'replace' ? 'Коллекция заменена' : 'Коллекция обновлена');
     } catch (error) {
@@ -278,7 +338,7 @@
     } finally {$('#import-file').value='';}
   }
   async function restoreSeed() {
-    if (!confirm('Удалить все изменения и вернуть 57 стартовых карточек? Сначала можно сохранить резервную копию.')) return;
+    if (!confirm(`Удалить все изменения и вернуть ${initial.length} стартовых карточек? Сначала можно сохранить резервную копию.`)) return;
     cards = readSeed();await saveCards();category='all';updateCategories();resetSession();
     $('#import-result').textContent='Стартовый набор восстановлен.';
     toast('Стартовые карточки восстановлены');
@@ -357,7 +417,9 @@
   async function main() {
     applyTheme(readTheme());
     cards = await loadCards();
-    events();updateConnection();updateCategories();resetSession();
+    events();updateConnection();updateCategories();
+    if (restoreSession()) toast('Продолжаем с места остановки — прогресс сохранён');
+    else resetSession();
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
       navigator.serviceWorker.register('./sw.js').catch(e => console.warn('Service worker:',e));
     }
