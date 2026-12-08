@@ -1,4 +1,4 @@
-const CACHE_NAME = 'recall-shell-v1-4-2026-12-08';
+const CACHE_NAME = 'recall-shell-v1-5-2026-12-08';
 const APP_FILES = ['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./data/cards.json','./data/cards-new-v1.3.json'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(APP_FILES)).then(() => self.skipWaiting()));

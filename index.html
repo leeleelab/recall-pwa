@@ -10,7 +10,7 @@
   <link rel="icon" href="./icons/icon-192.png" sizes="192x192" type="image/png" />
   <link rel="apple-touch-icon" href="./icons/icon-192.png" />
   <link rel="stylesheet" href="./styles.css" />
-  <title>Recall v1.4 — карточки Linux и DevOps</title>
+  <title>Recall v1.5 — карточки Linux и DevOps</title>
 </head>
 <body>
   <div class="app-shell">
@@ -45,7 +45,7 @@
 
       <div id="done-zone" class="done-card" hidden><div class="done-icon" aria-hidden="true">✷</div><div class="done-title">Сессия пройдена!</div><p>Все карточки этого набора отмечены как изученные.<br>Повторение — ключ к памяти.</p><button id="done-restart" type="button">Пройти ещё раз ↗</button></div>
       <div id="card-zone" class="card-zone">
-        <button id="flashcard" class="flashcard" type="button" aria-label="Перевернуть карточку" aria-pressed="false">
+        <div id="flashcard" class="flashcard" role="button" tabindex="0" aria-label="Перевернуть карточку" aria-pressed="false">
           <div class="card-face card-front">
             <div class="card-top"><span class="card-stamp" id="card-category">КОМАНДА</span><span class="card-spark" aria-hidden="true">✳</span></div>
             <div class="card-content"><span id="prompt-label" class="card-eyebrow">ВСПОМНИ ЗНАЧЕНИЕ</span><div id="card-prompt" class="card-main"></div><span class="card-instruction">Вспомни ответ, затем переверни</span></div>
@@ -56,7 +56,7 @@
             <div class="card-content card-answer-content"><span id="answer-label" class="card-eyebrow">ЧТО ЭТО ЗНАЧИТ</span><div id="card-answer" class="card-answer"></div><div id="card-details" class="card-details"></div><div id="card-example" class="card-example" hidden><span>ПРИМЕР</span><code id="example-text"></code></div><img id="card-image" class="card-image" hidden alt="Иллюстрация к карточке" /></div>
             <div class="card-bottom"><span>НАЖМИ, ЧТОБЫ ВЕРНУТЬСЯ</span><span class="flip-glyph" aria-hidden="true">↙</span></div>
           </div>
-        </button>
+        </div>
       </div>
 
       <div id="card-actions" class="card-actions">
@@ -70,7 +70,7 @@
       <div class="session-tools"><button type="button" id="reset-session">↻ Начать сессию заново</button><span id="offline-state" class="offline-state">● Офлайн готов</span></div>
     </main>
 
-    <footer class="footer"><span>LEARN A LITTLE, EVERY DAY.</span><span>v1.4</span></footer>
+    <footer class="footer"><span>LEARN A LITTLE, EVERY DAY.</span><span>v1.5</span></footer>
   </div>
 
   <div id="modal-overlay" class="modal-overlay" hidden>

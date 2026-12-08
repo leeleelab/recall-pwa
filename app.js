@@ -164,7 +164,8 @@
     known = 0;
     knownIds = [];
     flipped = false;
-    $('#flashcard').classList.remove('flipped');
+    clearTimeout(flipSettleTimer);
+    $('#flashcard').classList.remove('flipped', 'scroll-ready');
     render();
   }
   function currentCard() { return cards.find(c => c.id === queue[0]); }
@@ -205,18 +206,34 @@
     $('#study-tip').textContent = mode === 'forward' ? 'Сначала вспомни назначение команды, потом открывай ответ.' : 'Прочитай описание и попробуй назвать команду.';
     updateFlip(flipped, true);
   }
+  let flipSettleTimer = null;
   function updateFlip(value, immediate = false) {
     if (!queue.length) return;
+    clearTimeout(flipSettleTimer);
+    const el = $('#flashcard');
+    // Scrolling inside a rotated 3D parent fails in mobile Chromium.
+    // Flatten the revealed side once the flip animation has completed.
+    if (el.classList.contains('scroll-ready')) {
+      el.classList.remove('scroll-ready');
+      void el.offsetWidth; // establish the rotated start position for the return flip
+    }
     flipped = value;
-    if (immediate) $('#flashcard').style.transition = 'none';
-    $('#flashcard').classList.toggle('flipped', flipped);
-    $('#flashcard').setAttribute('aria-pressed', String(flipped));
+    if (immediate) el.style.transition = 'none';
+    el.classList.toggle('flipped', flipped);
+    el.setAttribute('aria-pressed', String(flipped));
     $('.card-front').setAttribute('aria-hidden', String(flipped));
     $('.card-back').setAttribute('aria-hidden', String(!flipped));
     $('#reveal-btn').hidden = flipped;
     $('#grade-actions').hidden = !flipped;
+    if (flipped) {
+      $('#flashcard .card-answer-content').scrollTop = 0;
+      if (immediate) el.classList.add('scroll-ready');
+      else flipSettleTimer = setTimeout(() => {
+        if (flipped) el.classList.add('scroll-ready');
+      }, 580);
+    }
     saveSession();
-    if (immediate) requestAnimationFrame(() => { requestAnimationFrame(() => { $('#flashcard').style.transition = ''; }); });
+    if (immediate) requestAnimationFrame(() => { requestAnimationFrame(() => { el.style.transition = ''; }); });
   }
   function grade(type) {
     if (!flipped || !queue.length) return;
@@ -380,7 +397,29 @@
       e.currentTarget.title = randomize ? 'Выключить случайный порядок' : 'Включить случайный порядок';
       resetSession();
     });
-    $('#flashcard').addEventListener('click', () => updateFlip(!flipped));
+    // Distinguish a tap (flip) from a vertical swipe (scroll the answer).
+    const flashcard = $('#flashcard');
+    let touchOrigin = null;
+    let suppressTapUntil = 0;
+    flashcard.addEventListener('touchstart', e => {
+      if (e.touches.length === 1) touchOrigin = {x:e.touches[0].clientX, y:e.touches[0].clientY};
+    }, {passive:true});
+    flashcard.addEventListener('touchmove', e => {
+      if (!touchOrigin || !e.touches.length) return;
+      if (Math.abs(e.touches[0].clientY - touchOrigin.y) > 8 ||
+          Math.abs(e.touches[0].clientX - touchOrigin.x) > 8) {
+        suppressTapUntil = performance.now() + 700;
+      }
+    }, {passive:true});
+    flashcard.addEventListener('touchend', () => { touchOrigin = null; }, {passive:true});
+    flashcard.addEventListener('touchcancel', () => { touchOrigin = null; }, {passive:true});
+    flashcard.addEventListener('click', () => {
+      if (performance.now() < suppressTapUntil) return;
+      updateFlip(!flipped);
+    });
+    flashcard.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.repeat) {e.preventDefault();updateFlip(!flipped);}
+    });
     $('#reveal-btn').addEventListener('click', () => updateFlip(true));
     $('#again-btn').addEventListener('click', () => grade('again'));
     $('#know-btn').addEventListener('click', () => grade('know'));
